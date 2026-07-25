@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Profile - Plant Matchmaker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body class="bg-light">
+  <!-- Header/Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">🌱 Plant<span>Match</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="shop.html">Shop</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="service.html">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+        
+        <!-- Search, Wishlist, Cart, Profile Actions -->
+        <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+          <!-- Search Form -->
+          <div class="position-relative">
+            <input class="form-control rounded-pill ps-4 pe-5 border-secondary-subtle" type="search" id="navbarSearchInput" placeholder="Search plants..." style="font-size: 0.9rem; width: 200px; transition: all 0.3s;" onkeyup="filterProductsOnKeyUp(event)">
+            <button class="btn btn-link position-absolute end-0 top-50 translate-middle-y text-success p-0 pe-3" onclick="triggerSearch()">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+
+          <!-- Wishlist Badge Trigger -->
+          <button class="btn btn-action-icon position-relative" id="wishlistBtn" onclick="toggleWishlistModal()" title="View Wishlist" style="background: none; border: none;">
+            <i class="bi bi-heart text-dark" style="font-size: 1.2rem;"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="wishlistBadgeCount" style="display: none; font-size: 0.65rem; padding: 3px 6px;">0</span>
+          </button>
+
+          <!-- Cart Offcanvas Trigger -->
+          <button class="btn btn-action-icon position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas" title="View Cart" style="background: none; border: none;">
+            <i class="bi bi-cart3 text-dark" style="font-size: 1.2rem;"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success" id="cartBadgeCount" style="display: none; font-size: 0.65rem; padding: 3px 6px;">0</span>
+          </button>
+
+          <!-- Profile Dropdown -->
+          <div class="dropdown">
+            <button class="btn btn-action-icon dropdown-toggle no-caret" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="profileBtn" title="My Account" style="background: none; border: none;">
+              <i class="bi bi-person-circle text-dark" style="font-size: 1.2rem;"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end rounded-4 shadow-sm border-0 mt-2 text-start" id="profileDropdownMenu" style="width: 220px; font-size: 0.9rem;">
+              <!-- Handled Dynamically by JS -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Profile Content -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row">
+        <!-- Left Side: Profile Details Card -->
+        <div class="col-lg-4 mb-4">
+          <div class="card border-0 rounded-4 shadow-sm p-4 text-center bg-white">
+            <div class="d-inline-flex align-items-center justify-content-center bg-success-subtle text-success rounded-circle mb-3 mx-auto" style="width: 90px; height: 90px;">
+              <i class="bi bi-person" style="font-size: 3rem;"></i>
+            </div>
+            <h4 class="fw-bold font-serif text-dark mb-1" id="profileName">Jahid Hasan</h4>
+            <p class="text-muted mb-3" style="font-size: 0.85rem;" id="profileEmail">jahid@plantmatch.com</p>
+
+            <hr class="my-3 border-light">
+
+            <!-- Care Level Setting -->
+            <div class="text-start mb-4">
+              <label for="profileExperience" class="form-label fw-bold text-dark mb-2" style="font-size: 0.85rem;">Plant Care Level</label>
+              <select class="form-select border-light-subtle rounded-3" id="profileExperience" onchange="updateProfileExperience(event)" style="font-size: 0.9rem;">
+                <option value="Beginner">Beginner (Need easy plants)</option>
+                <option value="Intermediate">Intermediate (Moderate care)</option>
+                <option value="Advanced">Advanced (Dramatic species)</option>
+              </select>
+            </div>
+
+            <!-- Member Badge -->
+            <div class="p-3 bg-light rounded-3 text-start mb-4">
+              <span class="d-block fw-bold text-dark mb-1" style="font-size: 0.8rem; text-transform: uppercase; tracking-wider: 0.5px;">Account Status</span>
+              <span class="badge bg-success rounded-pill px-3 py-1 font-weight-bold" style="font-size: 0.75rem; background-color: var(--accent-emerald) !important;">Active green parent</span>
+            </div>
+
+            <button class="btn btn-outline-danger w-100 rounded-3 py-2 font-weight-bold" onclick="handleLogout()" style="font-size: 0.85rem;">
+              Sign Out <i class="bi bi-box-arrow-right ms-2"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Side: Order history and Matches tabs -->
+        <div class="col-lg-8 text-start">
+          <div class="card border-0 rounded-4 shadow-sm bg-white p-4">
+            <!-- Tab Headers -->
+            <ul class="nav nav-tabs border-bottom mb-4" id="profileTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active fw-bold border-0 text-success" id="orders-tab" data-bs-toggle="tab" data-bs-target="#orders-pane" type="button" role="tab" aria-controls="orders-pane" aria-selected="true" style="font-size: 1rem; padding-bottom: 12px; background: none;">
+                  <i class="bi bi-receipt me-1"></i> Order History
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link fw-bold border-0 text-muted" id="matches-tab" data-bs-toggle="tab" data-bs-target="#matches-pane" type="button" role="tab" aria-controls="matches-pane" aria-selected="false" style="font-size: 1rem; padding-bottom: 12px; background: none;">
+                  <i class="bi bi-heart-half me-1"></i> Saved Plant Matches
+                </button>
+              </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content" id="profileTabsContent">
+              <!-- Orders Pane -->
+              <div class="tab-pane fade show active" id="orders-pane" role="tabpanel" aria-labelledby="orders-tab" tabindex="0">
+                <div id="ordersContainer">
+                  <!-- Rendered dynamically by JS -->
+                </div>
+              </div>
+
+              <!-- Matches Pane -->
+              <div class="tab-pane fade" id="matches-pane" role="tabpanel" aria-labelledby="matches-tab" tabindex="0">
+                <div id="matchesContainer">
+                  <!-- Rendered dynamically by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offcanvas Drawers & Modals -->
+  <!-- Cart Offcanvas Drawer -->
+  <div class="offcanvas offcanvas-end rounded-start-4" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel" style="width: 400px; border-left: none;">
+    <div class="offcanvas-header border-bottom border-light px-4 py-3">
+      <h5 class="offcanvas-title fw-bold text-dark font-serif" id="cartOffcanvasLabel" style="font-size: 1.25rem;">🌱 Your Shopping Cart</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column px-4 py-3">
+      <div id="cartItemsList" class="flex-grow-1 overflow-y-auto mb-3">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="border-top border-light pt-3" id="cartFooterSection" style="display: none;">
+        <div class="d-flex justify-content-between mb-3">
+          <span class="fw-semibold text-muted">Subtotal:</span>
+          <span class="fw-bold text-dark" id="cartSubtotal">$0.00</span>
+        </div>
+        <button class="btn btn-premium-primary w-100 mb-2 py-3" onclick="triggerCartCheckout()">
+          Proceed to Checkout <i class="bi bi-arrow-right ms-1"></i>
+        </button>
+        <button class="btn btn-link text-success w-100 text-decoration-none font-weight-bold" data-bs-dismiss="offcanvas">
+          Continue Matchmaking
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div class="modal fade" id="wishlistModal" tabindex="-1" aria-labelledby="wishlistModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0">
+        <div class="modal-header border-bottom border-light px-4 py-3">
+          <h5 class="modal-title fw-bold text-dark font-serif" id="wishlistModalLabel">💖 My Wishlist</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body px-4 py-3">
+          <div id="wishlistItemsList" class="overflow-y-auto" style="max-height: 350px;">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer text-center py-5 bg-dark text-white">
+    <div class="container">
+      <p class="mb-1">🌱 PlantMatch - Nursery Quality Indoor Houseplants.</p>
+      <p class="text-muted" style="font-size: 0.85rem;">Copyright &copy; 2024. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+
+  <script>
+    // Security redirect check
+    document.addEventListener("DOMContentLoaded", () => {
+      const user = JSON.parse(localStorage.getItem("plant_user"));
+      if (!user) {
+        alert("Access Denied. Please sign in to view your dashboard.");
+        window.location.href = "login.html";
+        return;
+      }
+
+      // Populate left card details
+      document.getElementById("profileName").textContent = user.name;
+      document.getElementById("profileEmail").textContent = user.email;
+      document.getElementById("profileExperience").value = user.experience || "Beginner";
+
+      // Render Orders
+      renderOrdersHistory();
+
+      // Render Matches
+      renderMatchesHistory(user);
+
+      // Handle query hash sorting
+      if (window.location.hash === "#orders") {
+        document.getElementById("orders-tab").click();
+      } else if (window.location.hash === "#matches") {
+        document.getElementById("matches-tab").click();
+      }
+
+      // Change tab styles active indicators
+      const tabs = document.querySelectorAll('#profileTabs button');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => {
+            t.classList.remove('text-success');
+            t.classList.add('text-muted');
+          });
+          tab.classList.remove('text-muted');
+          tab.classList.add('text-success');
+        });
+      });
+    });
+
+    function updateProfileExperience(event) {
+      const selectedExp = event.target.value;
+      const user = JSON.parse(localStorage.getItem("plant_user"));
+      if (user) {
+        user.experience = selectedExp;
+        localStorage.setItem("plant_user", JSON.stringify(user));
+        
+        // Sync in registered users database as well
+        const users = JSON.parse(localStorage.getItem("plant_registered_users")) || [];
+        const index = users.findIndex(u => u.email === user.email);
+        if (index > -1) {
+          users[index].experience = selectedExp;
+          localStorage.setItem("plant_registered_users", JSON.stringify(users));
+        }
+        alert(`Plant Care experience level successfully updated to "${selectedExp}".`);
+      }
+    }
+
+    function renderOrdersHistory() {
+      const container = document.getElementById("ordersContainer");
+      const orders = JSON.parse(localStorage.getItem("plant_orders")) || [];
+      
+      container.innerHTML = "";
+
+      if (orders.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-5 text-muted">
+            <i class="bi bi-box-seam display-4 d-block mb-3 text-secondary" style="opacity: 0.5;"></i>
+            You haven't ordered any green soulmates yet.
+            <div class="mt-3">
+              <a href="shop.html" class="btn btn-sm btn-success rounded-3 px-3 py-2" style="background-color: var(--accent-emerald); border: none;">Shop Plants Now</a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      orders.forEach(ord => {
+        const div = document.createElement("div");
+        div.className = "card border rounded-3 p-3 mb-3 bg-light";
+        div.innerHTML = `
+          <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap">
+            <div>
+              <span class="fw-bold text-dark d-block">Order: ${ord.orderNumber}</span>
+              <span class="text-muted" style="font-size: 0.75rem;">Placed on ${ord.date}</span>
+            </div>
+            <span class="badge rounded-pill bg-success-subtle text-success py-1 px-3 mt-1 mt-sm-0" style="font-size: 0.75rem;">${ord.status}</span>
+          </div>
+          <div class="d-flex justify-content-between align-items-center border-top border-light pt-2 mt-2">
+            <span class="text-muted" style="font-size: 0.85rem;">Items count: <strong>${ord.itemsCount} plants</strong></span>
+            <span class="fw-bold text-success" style="font-size: 1rem;">Total: ${ord.amount}</span>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function renderMatchesHistory(user) {
+      const container = document.getElementById("matchesContainer");
+      container.innerHTML = "";
+
+      // Static matched list mock, showing different matches depending on care level
+      let matches = [];
+      if (user.experience === "Beginner") {
+        matches = [
+          { id: "snake_plant", title: "Laurentii Snake Plant", score: "98% Match", reason: "Excellent low watering requirement suited for beginners." },
+          { id: "zz_plant", title: "Emerald ZZ Plant", score: "94% Match", reason: "Highly drought tolerant and does well in dark corners." }
+        ];
+      } else if (user.experience === "Intermediate") {
+        matches = [
+          { id: "pothos", title: "Golden Pothos", score: "96% Match", reason: "Resilient vine climber perfect for intermediate bookshelves." },
+          { id: "monstera", title: "Monstera Deliciosa", score: "90% Match", reason: "Foliage splitting makes a statement in bright environments." }
+        ];
+      } else {
+        matches = [
+          { id: "fiddle_leaf", title: "Fiddle Leaf Fig", score: "95% Match", reason: "Sensitive to lighting changes, ideal for advanced green thumbs." },
+          { id: "monstera", title: "Monstera Deliciosa", score: "92% Match", reason: "Splits require consistent humidity styling." }
+        ];
+      }
+
+      matches.forEach(match => {
+        const div = document.createElement("div");
+        div.className = "card border rounded-3 p-3 mb-3 bg-light d-flex flex-row align-items-center justify-content-between";
+        div.innerHTML = `
+          <div class="text-start flex-grow-1 pe-3">
+            <span class="badge bg-success rounded-pill px-2 py-1 mb-2" style="font-size: 0.7rem; background-color: var(--accent-emerald) !important;">${match.score}</span>
+            <h5 class="fw-bold text-dark font-serif mb-1" style="font-size: 1.1rem;">${match.title}</h5>
+            <p class="text-muted mb-0" style="font-size: 0.8rem;">${match.reason}</p>
+          </div>
+          <button class="btn btn-sm btn-success rounded-3 px-3 py-1 flex-shrink-0" style="background-color: var(--primary-forest); border: none; font-size: 0.8rem;" onclick="location.href='shop.html?search=${encodeURIComponent(match.title.split(' ').pop())}'">
+            Shop Match
+          </button>
+        `;
+        container.appendChild(div);
+      });
+    }
+  </script>
+</body>
+
+</html>

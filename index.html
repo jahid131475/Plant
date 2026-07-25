@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plant Matchmaker - Find Your Perfect Green Soulmate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">🌱 Plant<span>Match</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="shop.html">Shop</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="service.html">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+        
+        <!-- Search, Wishlist, Cart, Profile Actions -->
+        <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+          <!-- Search Form -->
+          <div class="position-relative">
+            <input class="form-control rounded-pill ps-4 pe-5 border-secondary-subtle" type="search" id="navbarSearchInput" placeholder="Search plants..." style="font-size: 0.9rem; width: 200px; transition: all 0.3s;" onkeyup="filterProductsOnKeyUp(event)">
+            <button class="btn btn-link position-absolute end-0 top-50 translate-middle-y text-success p-0 pe-3" onclick="triggerSearch()">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+
+          <!-- Wishlist Badge Trigger -->
+          <button class="btn btn-action-icon position-relative" id="wishlistBtn" onclick="toggleWishlistModal()" title="View Wishlist">
+            <i class="bi bi-heart"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="wishlistBadgeCount" style="display: none; font-size: 0.65rem; padding: 3px 6px;">0</span>
+          </button>
+
+          <!-- Cart Offcanvas Trigger -->
+          <button class="btn btn-action-icon position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas" title="View Cart">
+            <i class="bi bi-cart3"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success" id="cartBadgeCount" style="display: none; font-size: 0.65rem; padding: 3px 6px;">0</span>
+          </button>
+
+          <!-- Profile Dropdown -->
+          <div class="dropdown">
+            <button class="btn btn-action-icon dropdown-toggle no-caret" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="profileBtn" title="My Account">
+              <i class="bi bi-person-circle"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end rounded-4 shadow-sm border-0 mt-2 text-start" id="profileDropdownMenu" style="width: 220px; font-size: 0.9rem;">
+              <li class="px-3 py-2 border-bottom border-light" id="profileHeaderInfo">
+                <span class="d-block fw-bold text-dark" id="userDisplayName">Jahid Hasan</span>
+                <span class="d-block text-muted" id="userEmailName" style="font-size: 0.75rem;">jahid@plantmatch.com</span>
+              </li>
+              <li><a class="dropdown-menu-item py-2 px-3 d-block text-decoration-none text-dark" href="#" onclick="alert('Viewing profile...')"><i class="bi bi-person me-2"></i>My Profile</a></li>
+              <li><a class="dropdown-menu-item py-2 px-3 d-block text-decoration-none text-dark" href="#" onclick="alert('Viewing order history...')"><i class="bi bi-receipt me-2"></i>Orders History</a></li>
+              <li><a class="dropdown-menu-item py-2 px-3 d-block text-decoration-none text-dark" href="#" onclick="alert('Viewing matches...')"><i class="bi bi-heart-half me-2"></i>My Plant Matches</a></li>
+              <li><hr class="dropdown-divider my-1"></li>
+              <li><a class="dropdown-menu-item py-2 px-3 d-block text-decoration-none text-danger" href="#" onclick="handleLogout()"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section">
+    <div class="container">
+      <div class="row align-items-center min-vh-75">
+        <!-- Left Content Column -->
+        <div class="col-lg-6 hero-content text-start">
+          <div class="badge-matchmaker">
+            <i class="bi bi-heart-fill"></i>
+            <span>Plant Matchmaker v1.0</span>
+          </div>
+          <h1 class="hero-title">
+            Find Your Perfect<br>
+            <span>Green Soulmate</span>
+          </h1>
+          <p class="hero-subtitle">
+            Not sure which plant will thrive in your home? Take our quick matchmaking quiz. We analyze your lighting, watering habits, and space to find your perfect botanical match.
+          </p>
+          <div class="hero-buttons d-flex gap-3 flex-wrap">
+            <a href="shop.html" class="btn btn-premium-primary">
+              Find Your Match
+              <i class="bi bi-arrow-right"></i>
+            </a>
+            <a href="about.html" class="btn btn-premium-secondary">
+              How It Works
+            </a>
+          </div>
+          
+          <!-- Stats -->
+          <div class="row hero-stats">
+            <div class="col-4 stat-item">
+              <h3>15k+</h3>
+              <p>Happy Matches</p>
+            </div>
+            <div class="col-4 stat-item">
+              <h3>98%</h3>
+              <p>Survival Rate</p>
+            </div>
+            <div class="col-4 stat-item">
+              <h3>24/7</h3>
+              <p>Plant Support</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right Image Column -->
+        <div class="col-lg-6 hero-image-wrapper">
+          <div class="position-relative">
+            <!-- Floating Match Card -->
+            <div class="floating-match-card d-flex align-items-center gap-3">
+              <div class="card-icon">
+                <i class="bi bi-heart-fill"></i>
+              </div>
+              <div>
+                <div class="d-flex align-items-center justify-content-between mb-1">
+                  <h6 class="mb-0 fw-bold" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; color: #1b3b2b;">Monstera Deliciosa</h6>
+                  <span class="match-percentage">98% Match</span>
+                </div>
+                <p class="mb-0 text-muted" style="font-size: 0.75rem;"><i class="bi bi-sun-fill me-1"></i> Bright Indirect Light</p>
+              </div>
+            </div>
+
+            <!-- Floating Care Card -->
+            <div class="floating-care-card d-flex align-items-center gap-2">
+              <i class="bi bi-droplet-fill text-info"></i>
+              <span class="fw-semibold text-muted" style="font-size: 0.8rem; font-family: 'Plus Jakarta Sans', sans-serif;">Water: Every 1-2 Weeks</span>
+            </div>
+
+            <!-- Main Hero Image -->
+            <div class="hero-main-img-container">
+              <img src="hero_plant_matchmaker.png" alt="Beautiful indoor houseplants in living room" class="hero-main-img">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Top Products Section -->
+  <section class="products-section">
+    <div class="container text-center">
+      <span class="section-tagline">Our Top Matches</span>
+      <h2 class="section-title">Most Loved Houseplants</h2>
+      <p class="section-subtitle">Discover the indoor plants that are currently matching with the most homes, apartments, and office spaces.</p>
+      
+      <div class="row g-4 mt-2">
+        <!-- Snake Plant -->
+        <div class="col-md-6 col-lg-4 text-start">
+          <div class="product-card" onclick="openProductDetail('snake_plant')" style="cursor: pointer;">
+            <div class="product-img-wrapper">
+              <span class="product-badge">Low Maintenance</span>
+              <button class="product-wishlist" aria-label="Add to wishlist" onclick="event.stopPropagation();">
+                <i class="bi bi-heart"></i>
+              </button>
+              <img src="product_snake_plant.png" alt="Laurentii Snake Plant" class="product-img">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Sansevieria</span>
+              <h3 class="product-title">Laurentii Snake Plant</h3>
+              <div class="product-rating">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <span>(128 matches)</span>
+              </div>
+              <p class="product-desc">
+                Perfect for beginners. Thrives on neglect, cleans indoor air, and survives in low light environments.
+              </p>
+              <div class="product-footer">
+                <span class="product-price">$29.99</span>
+                <button class="btn-add-match" aria-label="Quick Match Quiz" onclick="event.stopPropagation(); openProductDetail('snake_plant');">
+                  <i class="bi bi-arrow-right-short"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Golden Pothos -->
+        <div class="col-md-6 col-lg-4 text-start">
+          <div class="product-card" onclick="openProductDetail('pothos')" style="cursor: pointer;">
+            <div class="product-img-wrapper">
+              <span class="product-badge pet-friendly">Pet Tolerant</span>
+              <button class="product-wishlist" aria-label="Add to wishlist" onclick="event.stopPropagation();">
+                <i class="bi bi-heart"></i>
+              </button>
+              <img src="product_pothos.png" alt="Golden Pothos" class="product-img">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Epipremnum</span>
+              <h3 class="product-title">Golden Pothos</h3>
+              <div class="product-rating">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-half"></i>
+                <span>(94 matches)</span>
+              </div>
+              <p class="product-desc">
+                Features beautiful cascading green-and-gold vines. Extremely resilient and super easy to propagate.
+              </p>
+              <div class="product-footer">
+                <span class="product-price">$24.99</span>
+                <button class="btn-add-match" aria-label="Quick Match Quiz" onclick="event.stopPropagation(); openProductDetail('pothos');">
+                  <i class="bi bi-arrow-right-short"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fiddle Leaf Fig -->
+        <div class="col-md-6 col-lg-4 text-start">
+          <div class="product-card" onclick="openProductDetail('fiddle_leaf')" style="cursor: pointer;">
+            <div class="product-img-wrapper">
+              <span class="product-badge best-seller">Best Seller</span>
+              <button class="product-wishlist" aria-label="Add to wishlist" onclick="event.stopPropagation();">
+                <i class="bi bi-heart"></i>
+              </button>
+              <img src="product_fiddle_leaf.png" alt="Fiddle Leaf Fig" class="product-img">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Ficus</span>
+              <h3 class="product-title">Fiddle Leaf Fig</h3>
+              <div class="product-rating">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star"></i>
+                <span>(210 matches)</span>
+              </div>
+              <p class="product-desc">
+                A stunning statement plant with broad, fiddle-shaped leaves. Prefers bright, indirect sunlight.
+              </p>
+              <div class="product-footer">
+                <span class="product-price">$45.00</span>
+                <button class="btn-add-match" aria-label="Quick Match Quiz" onclick="event.stopPropagation(); openProductDetail('fiddle_leaf');">
+                  <i class="bi bi-arrow-right-short"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services-section">
+    <div class="container text-center">
+      <span class="section-tagline">What We Offer</span>
+      <h2 class="section-title">Our Botanical Services</h2>
+      <p class="section-subtitle">We don't just sell plants. We guide you through the process of choosing, nurturing, and growing your indoor forest.</p>
+      
+      <div class="row g-4 mt-2">
+        <!-- Service 1: Matching Quiz -->
+        <div class="col-md-6 col-lg-3 text-center">
+          <div class="service-card">
+            <div class="service-icon-wrapper">
+              <i class="bi bi-suit-heart-fill"></i>
+            </div>
+            <h3 class="service-card-title">AI Matchmaking</h3>
+            <p class="service-card-desc">Our proprietary algorithm matches plants with your space's lighting, humidity, and your lifestyle.</p>
+          </div>
+        </div>
+
+        <!-- Service 2: Hand Delivery -->
+        <div class="col-md-6 col-lg-3 text-center">
+          <div class="service-card">
+            <div class="service-icon-wrapper">
+              <i class="bi bi-truck"></i>
+            </div>
+            <h3 class="service-card-title">Secure Delivery</h3>
+            <p class="service-card-desc">Plants are hand-delivered directly from local nursery partners to guarantee freshness and healthy roots.</p>
+          </div>
+        </div>
+
+        <!-- Service 3: Care Support -->
+        <div class="col-md-6 col-lg-3 text-center">
+          <div class="service-card">
+            <div class="service-icon-wrapper">
+              <i class="bi bi-chat-heart-fill"></i>
+            </div>
+            <h3 class="service-card-title">Lifetime Support</h3>
+            <p class="service-card-desc">Get access to qualified botanists via live chat for instant watering, diagnostic, or care questions.</p>
+          </div>
+        </div>
+
+        <!-- Service 4: Interior Styling -->
+        <div class="col-md-6 col-lg-3 text-center">
+          <div class="service-card">
+            <div class="service-icon-wrapper">
+              <i class="bi bi-palette-fill"></i>
+            </div>
+            <h3 class="service-card-title">Interior Styling</h3>
+            <p class="service-card-desc">Professional advice on planter styling, plant placement, and botanical design for your spaces.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Image Column -->
+        <div class="col-lg-6 about-image-wrapper text-center text-lg-start">
+          <div class="position-relative d-inline-block">
+            <div class="about-main-img-container">
+              <img src="about_us_plant.png" alt="Caring for a houseplant" class="about-main-img">
+            </div>
+            <div class="about-floating-badge text-start">
+              <span>Est. 2024</span><br>
+              Grow with Love
+            </div>
+          </div>
+        </div>
+        <!-- Text Column -->
+        <div class="col-lg-6 mt-5 mt-lg-0 text-start">
+          <div class="about-badge">Our Mission</div>
+          <h2 class="about-title">Matching People with Plants That Thrive</h2>
+          <p class="about-desc">
+            We believe that everyone has a green thumb—they just haven't met their match yet. Our mission is to take the guesswork out of plant care by connecting you with species tailored to your unique home environment and daily routine.
+          </p>
+          
+          <div class="about-features text-start">
+            <div class="about-feature-item">
+              <div class="about-feature-icon">
+                <i class="bi bi-patch-check-fill"></i>
+              </div>
+              <div>
+                <h4 class="about-feature-title">Nursery Quality Sourced</h4>
+                <p class="about-feature-desc">All our plants are hand-selected from organic nurseries for optimal health and root systems.</p>
+              </div>
+            </div>
+            <div class="about-feature-item">
+              <div class="about-feature-icon">
+                <i class="bi bi-shield-heart-fill"></i>
+              </div>
+              <div>
+                <h4 class="about-feature-title">Pet-Safe Consultations</h4>
+                <p class="about-feature-desc">We flag species that are friendly to your dogs and cats so you never have to worry.</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="about.html" class="btn btn-premium-primary">
+            Read Our Full Story
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Detail Modal -->
+  <div class="modal fade" id="productDetailModal" tabindex="-1" aria-labelledby="productDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <!-- Left Side: Product Images -->
+            <div class="col-md-6 mb-4 mb-md-0">
+              <div class="position-relative text-center rounded-4 overflow-hidden mb-3 bg-light d-flex align-items-center justify-content-center" style="height: 380px;">
+                <img id="modalProductImg" class="img-fluid" src="" alt="Main plant image" style="max-height: 100%; max-width: 100%; object-fit: contain;">
+              </div>
+              <!-- 5 Thumbnail Images -->
+              <div class="modal-thumbnail-container" id="modalThumbnails">
+                <!-- Javascript will render 5 small thumbnails here -->
+              </div>
+            </div>
+            
+            <!-- Right Side: Product details -->
+            <div class="col-md-6 d-flex flex-column text-start">
+              <span id="modalProductCategory" class="product-category"></span>
+              <h2 id="modalProductTitle" class="product-title font-serif text-dark mb-2" style="font-size: 2rem;"></h2>
+              
+              <!-- Stars Rating -->
+              <div class="product-rating mb-3">
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <span class="text-muted ms-1">(4.9/5)</span>
+              </div>
+              
+              <h3 id="modalProductPrice" class="text-success fw-bold mb-3" style="font-size: 1.5rem;"></h3>
+              <p id="modalProductDesc" class="product-desc mb-4"></p>
+              
+              <!-- Quantity Selector -->
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <span class="fw-bold" style="font-size: 0.9rem; color: #1b3b2b;">Quantity:</span>
+                <div class="quantity-control">
+                  <button class="quantity-btn" type="button" onclick="decrementQty()">-</button>
+                  <input type="text" class="quantity-input" id="modalProductQty" value="1" readonly>
+                  <button class="quantity-btn" type="button" onclick="incrementQty()">+</button>
+                </div>
+              </div>
+              
+              <!-- Cart and Buy buttons -->
+              <div class="d-flex gap-3 mb-4">
+                <button class="btn btn-premium-primary flex-grow-1" onclick="addToCart()">
+                  <i class="bi bi-cart-plus me-2"></i>Add to Cart
+                </button>
+                <button class="btn btn-success flex-grow-1 rounded-3" style="background-color: var(--accent-emerald); border: none;" onclick="buyNow()">
+                  Buy Now
+                </button>
+              </div>
+              
+              <!-- Comments / Reviews Section -->
+              <h5 class="fw-bold mb-2 text-dark" style="font-size: 1rem; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 15px;">Reviews & Comments</h5>
+              <div id="modalProductComments" class="modal-comments-list mb-3">
+                <!-- Javascript will load existing comments here -->
+              </div>
+              
+              <!-- Add Comment Field -->
+              <div class="input-group">
+                <input type="text" id="modalNewComment" class="form-control rounded-3" placeholder="Add your review..." style="font-size: 0.9rem;">
+                <button class="btn btn-success rounded-3 ms-2" type="button" style="background-color: var(--primary-forest); border: none; font-size: 0.9rem;" onclick="submitComment()">Post</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Offcanvas Drawer -->
+  <div class="offcanvas offcanvas-end rounded-start-4" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel" style="width: 400px; border-left: none;">
+    <div class="offcanvas-header border-bottom border-light px-4 py-3">
+      <h5 class="offcanvas-title fw-bold text-dark font-serif" id="cartOffcanvasLabel" style="font-size: 1.25rem;">🌱 Your Shopping Cart</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column px-4 py-3">
+      <!-- Cart Items Container -->
+      <div id="cartItemsList" class="flex-grow-1 overflow-y-auto mb-3">
+        <!-- Rendered by JS -->
+      </div>
+      
+      <!-- Cart Footer -->
+      <div class="border-top border-light pt-3" id="cartFooterSection" style="display: none;">
+        <div class="d-flex justify-content-between mb-3">
+          <span class="fw-semibold text-muted">Subtotal:</span>
+          <span class="fw-bold text-dark" id="cartSubtotal">$0.00</span>
+        </div>
+        <button class="btn btn-premium-primary w-100 mb-2 py-3" onclick="triggerCartCheckout()">
+          Proceed to Checkout <i class="bi bi-arrow-right ms-1"></i>
+        </button>
+        <button class="btn btn-link text-success w-100 text-decoration-none font-weight-bold" data-bs-dismiss="offcanvas">
+          Continue Matchmaking
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div class="modal fade" id="wishlistModal" tabindex="-1" aria-labelledby="wishlistModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0">
+        <div class="modal-header border-bottom border-light px-4 py-3">
+          <h5 class="modal-title fw-bold text-dark font-serif" id="wishlistModalLabel">💖 My Wishlist</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body px-4 py-3">
+          <div id="wishlistItemsList" class="overflow-y-auto" style="max-height: 350px;">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr>
+
+
+
+
+
+<section>
+  <div class="container py-5">
+    <div class="title text-center">
+      <p>Plant Matchmaker</p>
+      <h1>Find your Perfect Plant</h1>
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quia dolore soluta porro sit, dolorem iure, placeat,</p>
+    </div>
+    <div class="row">
+      <div class="col-md-4">
+        <h5>Sunlight</h5>
+        <div>
+          <select name="" id="" class="form-select w-100">
+            <option value="">Select</option>
+            <option value="Lowlight">Low light</option>
+            <option value="Mediumlight">Medium light</option>
+            <option value="Highlight">High light</option>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <h5>Pet friendly</h5>
+        <div>
+          <select name="" id="" class="form-select w-100">
+            <option value="">Select</option>
+            <option value="Mediumcore">Medium core</option>
+            <option value="easylight">Easy light</option>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <h5>Sunlight</h5>
+        <div>
+          <select name="" id="" class="form-select w-100">
+            <option value="">Select</option>
+            <option value="direct">Direct</option>
+            <option value="indirect">Indirect</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr>
+</section>
+
+
+<section>
+
+  <div class="container my-5">
+    <div class="title text-center">
+      <p class="section-tagline">Plant Gallery</p>
+      <h2 class="section-title">Fresh Green Inspiration</h2>
+      <p class="section-subtitle">Take a look at how our green soulmates look in actual home environments.</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <img src="about_us_plant.png" alt="Indoor plants display" class="img-fluid matchmaker-img rounded-4 shadow-sm">
+      </div>
+      <div class="col-md-4">
+        <img src="about_us_plant.png" alt="Indoor plants display" class="img-fluid matchmaker-img rounded-4 shadow-sm">
+      </div>
+      <div class="col-md-4">
+        <img src="about_us_plant.png" alt="Indoor plants display" class="img-fluid matchmaker-img rounded-4 shadow-sm">
+      </div>
+      <div class="col-md-4">
+        <img src="about_us_plant.png" alt="Indoor plants display" class="img-fluid matchmaker-img rounded-4 shadow-sm">
+      </div>
+      <div class="col-md-4">
+        <img src="about_us_plant.png" alt="Indoor plants display" class="img-fluid matchmaker-img rounded-4 shadow-sm">
+      </div>
+      <div class="col-md-4">
+        <img src="about_us_plant.png" alt="Indoor plants display" class="img-fluid matchmaker-img rounded-4 shadow-sm">
+      </div>
+    </div>
+  </div>
+  <hr>
+</section>
+
+
+<section>
+  <div class="container my-5">
+    <div class="title text-center mb-5">
+      <span class="section-tagline">Popular Houseplants</span>
+      <h2 class="section-title">Customer Favourites</h2>
+      <p class="section-subtitle">Discover the plant varieties that are currently matching with the most homes, apartments, and workspaces.</p>
+    </div>
+    <div class="row g-4">
+      <!-- Snake Plant -->
+      <div class="col-md-6 col-lg-3 text-start">
+        <div class="product-card" onclick="openProductDetail('snake_plant')" style="cursor: pointer;">
+          <div class="product-img-wrapper" style="padding-top: 100%;">
+            <button class="product-wishlist" aria-label="Add to wishlist" onclick="event.stopPropagation();">
+              <i class="bi bi-heart"></i>
+            </button>
+            <img src="product_snake_plant.png" alt="Laurentii Snake Plant" class="product-img">
+          </div>
+          <div class="product-body p-3">
+            <span class="product-category" style="font-size: 0.75rem;">Sansevieria</span>
+            <h4 class="product-title" style="font-size: 1.15rem; margin-bottom: 5px;">Laurentii Snake Plant</h4>
+            <div class="product-rating mb-2" style="font-size: 0.75rem;">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <span class="product-price fw-bold text-success">$29.99</span>
+              <button class="btn btn-sm btn-success rounded-3 px-3 py-1" style="background-color: var(--primary-forest); border: none; font-size: 0.85rem;" onclick="event.stopPropagation(); openProductDetail('snake_plant')">View</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Golden Pothos -->
+      <div class="col-md-6 col-lg-3 text-start">
+        <div class="product-card" onclick="openProductDetail('pothos')" style="cursor: pointer;">
+          <div class="product-img-wrapper" style="padding-top: 100%;">
+            <button class="product-wishlist" aria-label="Add to wishlist" onclick="event.stopPropagation();">
+              <i class="bi bi-heart"></i>
+            </button>
+            <img src="product_pothos.png" alt="Golden Pothos" class="product-img">
+          </div>
+          <div class="product-body p-3">
+            <span class="product-category" style="font-size: 0.75rem;">Epipremnum</span>
+            <h4 class="product-title" style="font-size: 1.15rem; margin-bottom: 5px;">Golden Pothos</h4>
+            <div class="product-rating mb-2" style="font-size: 0.75rem;">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-half text-warning"></i>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <span class="product-price fw-bold text-success">$24.99</span>
+              <button class="btn btn-sm btn-success rounded-3 px-3 py-1" style="background-color: var(--primary-forest); border: none; font-size: 0.85rem;" onclick="event.stopPropagation(); openProductDetail('pothos')">View</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Fiddle Leaf Fig -->
+      <div class="col-md-6 col-lg-3 text-start">
+        <div class="product-card" onclick="openProductDetail('fiddle_leaf')" style="cursor: pointer;">
+          <div class="product-img-wrapper" style="padding-top: 100%;">
+            <button class="product-wishlist" aria-label="Add to wishlist" onclick="event.stopPropagation();">
+              <i class="bi bi-heart"></i>
+            </button>
+            <img src="product_fiddle_leaf.png" alt="Fiddle Leaf Fig" class="product-img">
+          </div>
+          <div class="product-body p-3">
+            <span class="product-category" style="font-size: 0.75rem;">Ficus</span>
+            <h4 class="product-title" style="font-size: 1.15rem; margin-bottom: 5px;">Fiddle Leaf Fig</h4>
+            <div class="product-rating mb-2" style="font-size: 0.75rem;">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star text-warning"></i>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <span class="product-price fw-bold text-success">$45.00</span>
+              <button class="btn btn-sm btn-success rounded-3 px-3 py-1" style="background-color: var(--primary-forest); border: none; font-size: 0.85rem;" onclick="event.stopPropagation(); openProductDetail('fiddle_leaf')">View</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Monstera Deliciosa -->
+      <div class="col-md-6 col-lg-3 text-start">
+        <div class="product-card" onclick="openProductDetail('monstera')" style="cursor: pointer;">
+          <div class="product-img-wrapper" style="padding-top: 100%;">
+            <button class="product-wishlist" aria-label="Add to wishlist" onclick="event.stopPropagation();">
+              <i class="bi bi-heart"></i>
+            </button>
+            <img src="product_monstera.png" alt="Monstera Deliciosa" class="product-img">
+          </div>
+          <div class="product-body p-3">
+            <span class="product-category" style="font-size: 0.75rem;">Philodendron</span>
+            <h4 class="product-title" style="font-size: 1.15rem; margin-bottom: 5px;">Monstera Deliciosa</h4>
+            <div class="product-rating mb-2" style="font-size: 0.75rem;">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <span class="product-price fw-bold text-success">$39.99</span>
+              <button class="btn btn-sm btn-success rounded-3 px-3 py-1" style="background-color: var(--primary-forest); border: none; font-size: 0.85rem;" onclick="event.stopPropagation(); openProductDetail('monstera')">View</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-soft">
+  <div class="container  py-5">
+    <div class="text-center my-5">
+      <h4>Curated Collection</h4>
+      <h1>Shop & Lifestyle</h1>
+    </div>
+    <div class="row">
+      <div class="col-md-4">
+        <div class="card h-100 rounded border-0 text-center p-2 shadow movecus">
+          <h3>
+            Biginner Colloection
+          </h3>
+          <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minima at, laboriosam, veritatis inventore recusandae </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 rounded border-0 text-center p-2 shadow movecus">
+          <h3>
+            Biginner Colloection
+          </h3>
+          <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minima at, laboriosam, veritatis inventore recusandae </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 rounded border-0 text-center p-2 shadow movecus">
+          <h3>
+            Biginner Colloection
+          </h3>
+          <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minima at, laboriosam, veritatis inventore recusandae </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section>
+  <div class="container py-5">
+    <div class="text-center">
+      <h5>Plant care Guides</h5>
+      <h1>Simple Care Tips</h1>
+      <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quo, quod.</p>
+      
+    </div>
+    <div class="row ">
+      <div class="col-12">
+        <p class="text-center text-white bg-success py-3 rounded guides">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+      </div>
+      <div class="col-12">
+        <p class="text-center text-white bg-success py-3 rounded guides">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+      </div>
+      <div class="col-12">
+        <p class="text-center text-white bg-success py-3 rounded guides">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+      </div>
+      <div class="col-12">
+        <p class="text-center text-white bg-success py-3 rounded guides">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+      </div>
+      <div class="col-12">
+        <p class="text-center text-white bg-success py-3 rounded guides">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+      </div>
+      <div class="col-12">
+        <p class="text-center text-white bg-success py-3 rounded guides">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+<!-- Footer -->
+<footer class="footer text-center py-5 bg-dark text-white">
+    <div class="container">
+        <p>Copyright &copy; 2024. All rights reserved.</p>
+        <p id="demo"></p>
+    </div>
+</footer>
+  <script src="index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>

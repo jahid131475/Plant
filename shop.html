@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop Plants - Plant Matchmaker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+  <!-- Header/Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">🌱 Plant<span>Match</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="shop.html">Shop</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="service.html">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+        
+        <!-- Search, Wishlist, Cart, Profile Actions -->
+        <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+          <!-- Search Form -->
+          <div class="position-relative">
+            <input class="form-control rounded-pill ps-4 pe-5 border-secondary-subtle" type="search" id="navbarSearchInput" placeholder="Search plants..." style="font-size: 0.9rem; width: 200px; transition: all 0.3s;" onkeyup="filterProductsOnKeyUp(event)">
+            <button class="btn btn-link position-absolute end-0 top-50 translate-middle-y text-success p-0 pe-3" onclick="triggerSearch()">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+
+          <!-- Wishlist Badge Trigger -->
+          <button class="btn btn-action-icon position-relative" id="wishlistBtn" onclick="toggleWishlistModal()" title="View Wishlist" style="background: none; border: none;">
+            <i class="bi bi-heart text-dark" style="font-size: 1.2rem;"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="wishlistBadgeCount" style="display: none; font-size: 0.65rem; padding: 3px 6px;">0</span>
+          </button>
+
+          <!-- Cart Offcanvas Trigger -->
+          <button class="btn btn-action-icon position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas" title="View Cart" style="background: none; border: none;">
+            <i class="bi bi-cart3 text-dark" style="font-size: 1.2rem;"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success" id="cartBadgeCount" style="display: none; font-size: 0.65rem; padding: 3px 6px;">0</span>
+          </button>
+
+          <!-- Profile Dropdown -->
+          <div class="dropdown">
+            <button class="btn btn-action-icon dropdown-toggle no-caret" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="profileBtn" title="My Account" style="background: none; border: none;">
+              <i class="bi bi-person-circle text-dark" style="font-size: 1.2rem;"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end rounded-4 shadow-sm border-0 mt-2 text-start" id="profileDropdownMenu" style="width: 220px; font-size: 0.9rem;">
+              <!-- Handled Dynamically by JS -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="py-5 text-center bg-light border-bottom border-light">
+    <div class="container">
+      <span class="section-tagline">Botanical Catalog</span>
+      <h1 class="display-5 fw-bold font-serif mb-2 text-dark">Find Your Perfect Companion</h1>
+      <p class="text-muted mx-auto" style="max-width: 600px;">
+        Filter through our nursery-sourced collection of healthy, resilient plants to match your home environment.
+      </p>
+    </div>
+  </header>
+
+  <!-- Shop Main Area -->
+  <section class="products-section py-5">
+    <div class="container">
+      <div class="row">
+        <!-- Sidebar Filters -->
+        <div class="col-lg-3 mb-4">
+          <div class="card border-0 rounded-4 shadow-sm p-4 bg-white sticky-lg-top" style="top: 100px; z-index: 10;">
+            <h5 class="fw-bold mb-4 font-serif text-dark border-bottom pb-2">Filters <i class="bi bi-sliders2-vertical float-end text-success"></i></h5>
+            
+            <!-- Sunlight -->
+            <div class="mb-4 text-start">
+              <label class="form-label fw-bold text-dark mb-2" style="font-size: 0.9rem;">Sunlight Needs</label>
+              <select class="form-select border-light-subtle rounded-3" id="filterSunlight" onchange="applyShopFilters()" style="font-size: 0.9rem;">
+                <option value="all">All Light Levels</option>
+                <option value="low">Low Light</option>
+                <option value="medium">Medium/Indirect Light</option>
+                <option value="high">Bright/Direct Light</option>
+              </select>
+            </div>
+
+            <!-- Watering -->
+            <div class="mb-4 text-start">
+              <label class="form-label fw-bold text-dark mb-2" style="font-size: 0.9rem;">Watering Schedule</label>
+              <select class="form-select border-light-subtle rounded-3" id="filterWatering" onchange="applyShopFilters()" style="font-size: 0.9rem;">
+                <option value="all">All Schedules</option>
+                <option value="low">Dry (Once a month)</option>
+                <option value="medium">Moderate (Every 1-2 weeks)</option>
+                <option value="high">Moist (Weekly)</option>
+              </select>
+            </div>
+
+            <!-- Pet Friendliness -->
+            <div class="mb-4 text-start">
+              <label class="form-label fw-bold text-dark mb-2" style="font-size: 0.9rem;">Pet Friendly</label>
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="filterPetFriendly" id="petAll" value="all" checked onchange="applyShopFilters()">
+                <label class="form-check-label text-muted" for="petAll" style="font-size: 0.85rem;">All Plants</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="filterPetFriendly" id="petFriendlyYes" value="yes" onchange="applyShopFilters()">
+                <label class="form-check-label text-muted" for="petFriendlyYes" style="font-size: 0.85rem;">🐱 Safe for Pets Only</label>
+              </div>
+            </div>
+
+            <!-- Reset Button -->
+            <button class="btn btn-premium-secondary w-100 rounded-3 py-2 font-weight-bold" onclick="resetShopFilters()" style="font-size: 0.85rem;">
+              Reset Filters
+            </button>
+          </div>
+        </div>
+
+        <!-- Product Grid Area -->
+        <div class="col-lg-9 text-start">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <span class="text-muted" id="resultsCount" style="font-size: 0.9rem;">Showing all plants</span>
+            <!-- Sort dropdown -->
+            <div class="d-flex align-items-center gap-2">
+              <span class="text-muted" style="font-size: 0.85rem; white-space: nowrap;">Sort by:</span>
+              <select class="form-select border-light-subtle rounded-3 py-1 px-3" id="sortByPrice" onchange="applyShopFilters()" style="font-size: 0.85rem; width: 140px;">
+                <option value="default">Popularity</option>
+                <option value="lowToHigh">Price: Low to High</option>
+                <option value="highToLow">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Shop Grid -->
+          <div class="row g-4" id="shopProductsGrid">
+            <!-- Loaded Dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Detail Modal -->
+  <div class="modal fade" id="productDetailModal" tabindex="-1" aria-labelledby="productDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-0 pb-0">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row">
+            <!-- Left Side: Product Images -->
+            <div class="col-md-6 mb-4 mb-md-0">
+              <div class="position-relative text-center rounded-4 overflow-hidden mb-3 bg-light d-flex align-items-center justify-content-center" style="height: 380px;">
+                <img id="modalProductImg" class="img-fluid" src="" alt="Main plant image" style="max-height: 100%; max-width: 100%; object-fit: contain;">
+              </div>
+              <!-- 5 Thumbnail Images -->
+              <div class="modal-thumbnail-container d-flex gap-2 justify-content-center" id="modalThumbnails">
+                <!-- Javascript will render 5 small thumbnails here -->
+              </div>
+            </div>
+            
+            <!-- Right Side: Product details -->
+            <div class="col-md-6 d-flex flex-column text-start">
+              <span id="modalProductCategory" class="product-category text-uppercase tracking-wider fw-bold text-success mb-1" style="font-size: 0.8rem;"></span>
+              <h2 id="modalProductTitle" class="product-title font-serif text-dark mb-2" style="font-size: 2rem;"></h2>
+              
+              <!-- Stars Rating -->
+              <div class="product-rating mb-3">
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <span class="text-muted ms-1">(4.9/5)</span>
+              </div>
+              
+              <h3 id="modalProductPrice" class="text-success fw-bold mb-3" style="font-size: 1.5rem;"></h3>
+              <p id="modalProductDesc" class="product-desc mb-4 text-muted" style="font-size: 0.95rem; line-height: 1.6;"></p>
+              
+              <!-- Quantity Selector -->
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <span class="fw-bold" style="font-size: 0.9rem; color: #1b3b2b;">Quantity:</span>
+                <div class="quantity-control d-flex border rounded-3 overflow-hidden" style="width: 120px; height: 38px;">
+                  <button class="quantity-btn btn btn-light flex-grow-1 border-0 rounded-0" type="button" onclick="decrementQty()">-</button>
+                  <input type="text" class="quantity-input form-control border-0 rounded-0 text-center fw-bold" id="modalProductQty" value="1" readonly style="width: 45px; background: transparent; padding: 0;">
+                  <button class="quantity-btn btn btn-light flex-grow-1 border-0 rounded-0" type="button" onclick="incrementQty()">+</button>
+                </div>
+              </div>
+              
+              <!-- Cart and Buy buttons -->
+              <div class="d-flex gap-3 mb-4">
+                <button class="btn btn-premium-primary flex-grow-1" onclick="addToCart()">
+                  <i class="bi bi-cart-plus me-2"></i>Add to Cart
+                </button>
+                <button class="btn btn-success flex-grow-1 rounded-3" style="background-color: var(--accent-emerald); border: none;" onclick="buyNow()">
+                  Buy Now
+                </button>
+              </div>
+              
+              <!-- Comments / Reviews Section -->
+              <h5 class="fw-bold mb-2 text-dark" style="font-size: 1rem; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 15px;">Reviews & Comments</h5>
+              <div id="modalProductComments" class="modal-comments-list mb-3 overflow-y-auto" style="max-height: 150px; background: rgba(0,0,0,0.02); padding: 10px; border-radius: 8px;">
+                <!-- Javascript will load existing comments here -->
+              </div>
+              
+              <!-- Add Comment Field -->
+              <div class="input-group">
+                <input type="text" id="modalNewComment" class="form-control rounded-3" placeholder="Add your review..." style="font-size: 0.9rem;">
+                <button class="btn btn-success rounded-3 ms-2 px-3" type="button" style="background-color: var(--primary-forest); border: none; font-size: 0.9rem;" onclick="submitComment()">Post</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Offcanvas Drawer -->
+  <div class="offcanvas offcanvas-end rounded-start-4" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel" style="width: 400px; border-left: none;">
+    <div class="offcanvas-header border-bottom border-light px-4 py-3">
+      <h5 class="offcanvas-title fw-bold text-dark font-serif" id="cartOffcanvasLabel" style="font-size: 1.25rem;">🌱 Your Shopping Cart</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column px-4 py-3">
+      <!-- Cart Items Container -->
+      <div id="cartItemsList" class="flex-grow-1 overflow-y-auto mb-3">
+        <!-- Rendered by JS -->
+      </div>
+      
+      <!-- Cart Footer -->
+      <div class="border-top border-light pt-3" id="cartFooterSection" style="display: none;">
+        <div class="d-flex justify-content-between mb-3">
+          <span class="fw-semibold text-muted">Subtotal:</span>
+          <span class="fw-bold text-dark" id="cartSubtotal">$0.00</span>
+        </div>
+        <button class="btn btn-premium-primary w-100 mb-2 py-3" onclick="triggerCartCheckout()">
+          Proceed to Checkout <i class="bi bi-arrow-right ms-1"></i>
+        </button>
+        <button class="btn btn-link text-success w-100 text-decoration-none font-weight-bold" data-bs-dismiss="offcanvas">
+          Continue Matchmaking
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div class="modal fade" id="wishlistModal" tabindex="-1" aria-labelledby="wishlistModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0">
+        <div class="modal-header border-bottom border-light px-4 py-3">
+          <h5 class="modal-title fw-bold text-dark font-serif" id="wishlistModalLabel">💖 My Wishlist</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body px-4 py-3">
+          <div id="wishlistItemsList" class="overflow-y-auto" style="max-height: 350px;">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer text-center py-5 bg-dark text-white">
+    <div class="container">
+      <p class="mb-1">🌱 PlantMatch - Nursery Quality Indoor Houseplants.</p>
+      <p class="text-muted" style="font-size: 0.85rem;">Copyright &copy; 2024. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+
+  <!-- Page Filtering & Render Scripts -->
+  <script>
+    function renderShopProducts(products) {
+      const grid = document.getElementById("shopProductsGrid");
+      const countEl = document.getElementById("resultsCount");
+      
+      grid.innerHTML = "";
+      countEl.textContent = `Showing ${products.length} of ${Object.keys(productsData).length} plants`;
+
+      if (products.length === 0) {
+        grid.innerHTML = `
+          <div class="col-12 text-center py-5 text-muted">
+            <i class="bi bi-search display-3 d-block mb-3 text-secondary" style="opacity: 0.5;"></i>
+            No plants match your active filters. Try loosening them!
+          </div>
+        `;
+        return;
+      }
+
+      products.forEach(prod => {
+        const isInWishlist = wishlistList.includes(prod.id);
+        const col = document.createElement("div");
+        col.className = "col-md-6 col-lg-4 text-start";
+        col.innerHTML = `
+          <div class="product-card" onclick="openProductDetail('${prod.id}')" style="cursor: pointer;">
+            <div class="product-img-wrapper" style="padding-top: 105%;">
+              <span class="product-badge" style="background: ${prod.petFriendly === 'yes' ? 'var(--accent-emerald)' : 'var(--primary-forest)'};">
+                ${prod.petFriendly === 'yes' ? '🐱 Pet Safe' : prod.category}
+              </span>
+              <button class="product-wishlist" aria-label="Add to wishlist" onclick="toggleWishlist('${prod.id}', event)">
+                <i class="bi ${isInWishlist ? 'bi-heart-fill text-danger' : 'bi-heart'}"></i>
+              </button>
+              <img src="${prod.images[0]}" alt="${prod.title}" class="product-img">
+            </div>
+            <div class="product-body p-3">
+              <span class="product-category">${prod.category}</span>
+              <h3 class="product-title" style="font-size: 1.3rem; margin-bottom: 5px;">${prod.title}</h3>
+              <div class="product-rating mb-2">
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi ${prod.id === 'pothos' ? 'bi-star-half text-warning' : 'bi-star-fill text-warning'}"></i>
+              </div>
+              <p class="product-desc mb-3" style="font-size: 0.85rem; height: 38px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">
+                ${prod.description}
+              </p>
+              <div class="product-footer d-flex justify-content-between align-items-center">
+                <span class="product-price fw-bold" style="font-size: 1.15rem;">${prod.price}</span>
+                <button class="btn-add-match rounded-pill d-flex align-items-center justify-content-center" aria-label="View Info" onclick="event.stopPropagation(); openProductDetail('${prod.id}');" style="width: 35px; height: 35px; background: var(--primary-forest); color: white; border: none;">
+                  <i class="bi bi-arrow-right-short" style="font-size: 1.4rem;"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(col);
+      });
+    }
+
+    function applyShopFilters() {
+      const sun = document.getElementById("filterSunlight").value;
+      const water = document.getElementById("filterWatering").value;
+      const petYes = document.getElementById("petFriendlyYes").checked;
+      const sortBy = document.getElementById("sortByPrice").value;
+
+      let filtered = Object.values(productsData);
+
+      // Filter sunlight
+      if (sun !== "all") {
+        filtered = filtered.filter(p => p.sunlight === sun);
+      }
+
+      // Filter watering
+      if (water !== "all") {
+        filtered = filtered.filter(p => p.watering === water);
+      }
+
+      // Filter pet-friendliness
+      if (petYes) {
+        filtered = filtered.filter(p => p.petFriendly === "yes");
+      }
+
+      // Filter by navbar search input (real-time query sync)
+      const searchQuery = document.getElementById("navbarSearchInput").value.trim().toLowerCase();
+      if (searchQuery) {
+        filtered = filtered.filter(p => 
+          p.title.toLowerCase().includes(searchQuery) ||
+          p.category.toLowerCase().includes(searchQuery) ||
+          p.description.toLowerCase().includes(searchQuery)
+        );
+      }
+
+      // Sorting
+      if (sortBy === "lowToHigh") {
+        filtered.sort((a, b) => parseFloat(a.price.replace("$", "")) - parseFloat(b.price.replace("$", "")));
+      } else if (sortBy === "highToLow") {
+        filtered.sort((a, b) => parseFloat(b.price.replace("$", "")) - parseFloat(a.price.replace("$", "")));
+      }
+
+      renderShopProducts(filtered);
+    }
+
+    function resetShopFilters() {
+      document.getElementById("filterSunlight").value = "all";
+      document.getElementById("filterWatering").value = "all";
+      document.getElementById("petAll").checked = true;
+      document.getElementById("sortByPrice").value = "default";
+      document.getElementById("navbarSearchInput").value = "";
+      applyShopFilters();
+    }
+
+    // Initial load
+    document.addEventListener("DOMContentLoaded", () => {
+      // Sync navbar search text and trigger query initial filtering
+      const params = new URLSearchParams(window.location.search);
+      const searchVal = params.get("search");
+      if (searchVal) {
+        document.getElementById("navbarSearchInput").value = searchVal;
+      }
+      applyShopFilters();
+    });
+  </script>
+</body>
+
+</html>

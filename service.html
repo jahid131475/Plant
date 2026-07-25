@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services - Plant Matchmaker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+  <!-- Header/Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">🌱 Plant<span>Match</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="shop.html">Shop</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="service.html">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+        
+        <!-- Search, Wishlist, Cart, Profile Actions -->
+        <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+          <!-- Search Form -->
+          <div class="position-relative">
+            <input class="form-control rounded-pill ps-4 pe-5 border-secondary-subtle" type="search" id="navbarSearchInput" placeholder="Search plants..." style="font-size: 0.9rem; width: 200px; transition: all 0.3s;" onkeyup="filterProductsOnKeyUp(event)">
+            <button class="btn btn-link position-absolute end-0 top-50 translate-middle-y text-success p-0 pe-3" onclick="triggerSearch()">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+
+          <!-- Wishlist Badge Trigger -->
+          <button class="btn btn-action-icon position-relative" id="wishlistBtn" onclick="toggleWishlistModal()" title="View Wishlist" style="background: none; border: none;">
+            <i class="bi bi-heart text-dark" style="font-size: 1.2rem;"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="wishlistBadgeCount" style="display: none; font-size: 0.65rem; padding: 3px 6px;">0</span>
+          </button>
+
+          <!-- Cart Offcanvas Trigger -->
+          <button class="btn btn-action-icon position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas" title="View Cart" style="background: none; border: none;">
+            <i class="bi bi-cart3 text-dark" style="font-size: 1.2rem;"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success" id="cartBadgeCount" style="display: none; font-size: 0.65rem; padding: 3px 6px;">0</span>
+          </button>
+
+          <!-- Profile Dropdown -->
+          <div class="dropdown">
+            <button class="btn btn-action-icon dropdown-toggle no-caret" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="profileBtn" title="My Account" style="background: none; border: none;">
+              <i class="bi bi-person-circle text-dark" style="font-size: 1.2rem;"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end rounded-4 shadow-sm border-0 mt-2 text-start" id="profileDropdownMenu" style="width: 220px; font-size: 0.9rem;">
+              <!-- Handled Dynamically by JS -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="py-5 text-center bg-light border-bottom border-light">
+    <div class="container">
+      <span class="section-tagline">Botanical Services</span>
+      <h1 class="display-5 fw-bold font-serif mb-2 text-dark">Nurturing Your Indoor Forest</h1>
+      <p class="text-muted mx-auto" style="max-width: 600px;">
+        From algorithmic matching and secure nursery delivery to lifetime diagnostic support, we ensure your green companions thrive.
+      </p>
+    </div>
+  </header>
+
+  <!-- Detailed Services Section -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="row g-4 py-4">
+        <!-- Service Card 1 -->
+        <div class="col-md-6 text-start">
+          <div class="p-4 border rounded-4 bg-light h-100 shadow-sm d-flex gap-3">
+            <div class="d-flex align-items-center justify-content-center bg-success text-white rounded-3 flex-shrink-0" style="width: 50px; height: 50px; background-color: var(--primary-forest) !important;">
+              <i class="bi bi-suit-heart-fill" style="font-size: 1.4rem;"></i>
+            </div>
+            <div>
+              <h3 class="font-serif fw-bold text-dark mb-2" style="font-size: 1.3rem;">AI Matchmaking & Nursery Sourcing</h3>
+              <p class="text-muted" style="font-size: 0.9rem; line-height: 1.6; min-height: 80px;">
+                Our algorithms cross-reference light angles, watering schedules, and pet constraints against botanical criteria. Selected plants are individually hand-picked from sustainable, organic partner nurseries.
+              </p>
+              <a href="shop.html" class="btn btn-sm btn-outline-success border-2 rounded-3 px-3 fw-bold mt-2" style="font-size: 0.8rem;">Try Quiz Match</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service Card 2 -->
+        <div class="col-md-6 text-start">
+          <div class="p-4 border rounded-4 bg-light h-100 shadow-sm d-flex gap-3">
+            <div class="d-flex align-items-center justify-content-center bg-success text-white rounded-3 flex-shrink-0" style="width: 50px; height: 50px; background-color: var(--primary-forest) !important;">
+              <i class="bi bi-water" style="font-size: 1.4rem;"></i>
+            </div>
+            <div>
+              <h3 class="font-serif fw-bold text-dark mb-2" style="font-size: 1.3rem;">Soil & Potting Consultations</h3>
+              <p class="text-muted" style="font-size: 0.9rem; line-height: 1.6; min-height: 80px;">
+                We custom-blend organic potting mixes (perlite, orchid bark, coco coir) optimized for aerated root structures. We repot your houseplants into premium, breathable terracotta or ceramic drainage pots.
+              </p>
+              <button class="btn btn-sm btn-outline-success border-2 rounded-3 px-3 fw-bold mt-2" style="font-size: 0.8rem;" onclick="scrollToBookingForm('Soil & Potting')">Book Consultation</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service Card 3 -->
+        <div class="col-md-6 text-start">
+          <div class="p-4 border rounded-4 bg-light h-100 shadow-sm d-flex gap-3">
+            <div class="d-flex align-items-center justify-content-center bg-success text-white rounded-3 flex-shrink-0" style="width: 50px; height: 50px; background-color: var(--primary-forest) !important;">
+              <i class="bi bi-chat-heart-fill" style="font-size: 1.4rem;"></i>
+            </div>
+            <div>
+              <h3 class="font-serif fw-bold text-dark mb-2" style="font-size: 1.3rem;">24/7 Virtual Horticulturist Support</h3>
+              <p class="text-muted" style="font-size: 0.9rem; line-height: 1.6; min-height: 80px;">
+                Upload photos of yellowing leaves, spots, or root boundaries. Access live chat diagnostic reviews from certified horticulturists, complete with customized recovery plans.
+              </p>
+              <button class="btn btn-sm btn-outline-success border-2 rounded-3 px-3 fw-bold mt-2" style="font-size: 0.8rem;" onclick="scrollToBookingForm('Horticulturist Chat')">Get Support</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service Card 4 -->
+        <div class="col-md-6 text-start">
+          <div class="p-4 border rounded-4 bg-light h-100 shadow-sm d-flex gap-3">
+            <div class="d-flex align-items-center justify-content-center bg-success text-white rounded-3 flex-shrink-0" style="width: 50px; height: 50px; background-color: var(--primary-forest) !important;">
+              <i class="bi bi-palette-fill" style="font-size: 1.4rem;"></i>
+            </div>
+            <div>
+              <h3 class="font-serif fw-bold text-dark mb-2" style="font-size: 1.3rem;">Corporate & Residential Styling</h3>
+              <p class="text-muted" style="font-size: 0.9rem; line-height: 1.6; min-height: 80px;">
+                Schedule site visits for customized botanical architecture. We design and install vertical garden walls, partition screens, and curated arrays for office foyers and corporate boardrooms.
+              </p>
+              <button class="btn btn-sm btn-outline-success border-2 rounded-3 px-3 fw-bold mt-2" style="font-size: 0.8rem;" onclick="scrollToBookingForm('Interior Styling')">Request Site Visit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collapsible FAQs -->
+  <section class="py-5 bg-light border-top border-bottom border-light">
+    <div class="container" style="max-width: 800px;">
+      <div class="text-center mb-5">
+        <span class="section-tagline">Help Center</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Got questions? We've compiled the answers to the most common queries.</p>
+      </div>
+
+      <div class="accordion accordion-flush rounded-4 shadow-sm border overflow-hidden bg-white text-start" id="faqAccordion">
+        <!-- FAQ 1 -->
+        <div class="accordion-item border-bottom">
+          <h2 class="accordion-header" id="faqHeader1">
+            <button class="accordion-button collapsed fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1" aria-expanded="false" aria-controls="faqCollapse1" style="font-size: 0.95rem;">
+              How does the Plant Matchmaker algorithm work?
+            </button>
+          </h2>
+          <div id="faqCollapse1" class="accordion-collapse collapse" aria-labelledby="faqHeader1" data-bs-parent="#faqAccordion">
+            <div class="accordion-body text-muted" style="font-size: 0.9rem; line-height: 1.6;">
+              Our quiz analyzes light direction (North, South, East, West windows), humidity ranges based on heating/cooling habits, pet safety requirements, and how often you travel. We then filter our collection to only show varieties genetically suited to those parameters.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="accordion-item border-bottom">
+          <h2 class="accordion-header" id="faqHeader2">
+            <button class="accordion-button collapsed fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2" style="font-size: 0.95rem;">
+              Where do you source your plants?
+            </button>
+          </h2>
+          <div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeader2" data-bs-parent="#faqAccordion">
+            <div class="accordion-body text-muted" style="font-size: 0.9rem; line-height: 1.6;">
+              We work exclusively with certified organic greenhouse growers and family-owned nurseries within 50 miles of your location. This minimizes transit stress and ensures you receive healthy specimens with strong root systems.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="accordion-item border-bottom">
+          <h2 class="accordion-header" id="faqHeader3">
+            <button class="accordion-button collapsed fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3" style="font-size: 0.95rem;">
+              What happens if my plant arrives damaged or dies quickly?
+            </button>
+          </h2>
+          <div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeader3" data-bs-parent="#faqAccordion">
+            <div class="accordion-body text-muted" style="font-size: 0.9rem; line-height: 1.6;">
+              We provide a <strong>30-Day Guarantee</strong>. If your plant suffers transit damage or shows signs of severe stress within 30 days of delivery, contact our horticulturist team. If we can't restore it via digital diagnostics, we will ship a replacement free of charge.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faqHeader4">
+            <button class="accordion-button collapsed fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4" style="font-size: 0.95rem;">
+              Can I buy custom soil mixtures or pots separately?
+            </button>
+          </h2>
+          <div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeader4" data-bs-parent="#faqAccordion">
+            <div class="accordion-body text-muted" style="font-size: 0.9rem; line-height: 1.6;">
+              Yes! Through our Potting Consultations, we offer customizable soil bags (Aroid, Succulent, Fern blends) and premium ceramic pots, individually styled to match your interiors.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Booking Form Section -->
+  <section class="py-5 bg-white" id="bookingSection">
+    <div class="container" style="max-width: 700px;">
+      <div class="text-center mb-4">
+        <span class="section-tagline">Consultation booking</span>
+        <h2 class="section-title">Schedule A Service</h2>
+        <p class="section-subtitle">Let our plant specialists do the dirty work. Fill out the request and we'll confirm within 24 hours.</p>
+      </div>
+
+      <div class="card border-0 rounded-4 shadow p-4 p-md-5 bg-white text-start">
+        <form id="serviceBookingForm" onsubmit="handleBookingSubmit(event)">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="bookingName" class="form-label fw-semibold text-dark" style="font-size: 0.85rem;">Full Name</label>
+              <input type="text" class="form-control rounded-3 border-light-subtle" id="bookingName" required placeholder="John Doe" style="padding: 10px; font-size: 0.9rem;">
+            </div>
+            <div class="col-md-6">
+              <label for="bookingEmail" class="form-label fw-semibold text-dark" style="font-size: 0.85rem;">Email Address</label>
+              <input type="email" class="form-control rounded-3 border-light-subtle" id="bookingEmail" required placeholder="john@example.com" style="padding: 10px; font-size: 0.9rem;">
+            </div>
+            <div class="col-12">
+              <label for="bookingService" class="form-label fw-semibold text-dark" style="font-size: 0.85rem;">Service Required</label>
+              <select class="form-select rounded-3 border-light-subtle" id="bookingService" required style="padding: 10px; font-size: 0.9rem;">
+                <option value="" disabled selected>Select a Service</option>
+                <option value="Soil & Potting">Soil & Potting Consultation</option>
+                <option value="Horticulturist Chat">24/7 Virtual Horticulturist Support</option>
+                <option value="Interior Styling">Corporate & Residential Interior Styling</option>
+                <option value="Other">Other Custom Botanical Sourcing</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label for="bookingDetails" class="form-label fw-semibold text-dark" style="font-size: 0.85rem;">Request Details (Space description, plant counts, etc.)</label>
+              <textarea class="form-control rounded-3 border-light-subtle" id="bookingDetails" rows="4" required placeholder="Tell us about your space, plant varieties, lighting, or specific issues..." style="padding: 10px; font-size: 0.9rem;"></textarea>
+            </div>
+            <div class="col-12 mt-4">
+              <button type="submit" class="btn btn-premium-primary w-100 py-3 rounded-3 font-weight-bold">
+                Submit Request <i class="bi bi-send ms-2"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offcanvas Drawers & Modals -->
+  <!-- Cart Offcanvas Drawer -->
+  <div class="offcanvas offcanvas-end rounded-start-4" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel" style="width: 400px; border-left: none;">
+    <div class="offcanvas-header border-bottom border-light px-4 py-3">
+      <h5 class="offcanvas-title fw-bold text-dark font-serif" id="cartOffcanvasLabel" style="font-size: 1.25rem;">🌱 Your Shopping Cart</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column px-4 py-3">
+      <div id="cartItemsList" class="flex-grow-1 overflow-y-auto mb-3">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="border-top border-light pt-3" id="cartFooterSection" style="display: none;">
+        <div class="d-flex justify-content-between mb-3">
+          <span class="fw-semibold text-muted">Subtotal:</span>
+          <span class="fw-bold text-dark" id="cartSubtotal">$0.00</span>
+        </div>
+        <button class="btn btn-premium-primary w-100 mb-2 py-3" onclick="triggerCartCheckout()">
+          Proceed to Checkout <i class="bi bi-arrow-right ms-1"></i>
+        </button>
+        <button class="btn btn-link text-success w-100 text-decoration-none font-weight-bold" data-bs-dismiss="offcanvas">
+          Continue Matchmaking
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div class="modal fade" id="wishlistModal" tabindex="-1" aria-labelledby="wishlistModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0">
+        <div class="modal-header border-bottom border-light px-4 py-3">
+          <h5 class="modal-title fw-bold text-dark font-serif" id="wishlistModalLabel">💖 My Wishlist</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body px-4 py-3">
+          <div id="wishlistItemsList" class="overflow-y-auto" style="max-height: 350px;">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer text-center py-5 bg-dark text-white">
+    <div class="container">
+      <p class="mb-1">🌱 PlantMatch - Nursery Quality Indoor Houseplants.</p>
+      <p class="text-muted" style="font-size: 0.85rem;">Copyright &copy; 2024. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+
+  <script>
+    function scrollToBookingForm(serviceName) {
+      const select = document.getElementById("bookingService");
+      if (select) {
+        select.value = serviceName;
+      }
+      const bookingSec = document.getElementById("bookingSection");
+      if (bookingSec) {
+        bookingSec.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById("bookingName").value.trim();
+      const email = document.getElementById("bookingEmail").value.trim();
+      const service = document.getElementById("bookingService").value;
+      const details = document.getElementById("bookingDetails").value.trim();
+
+      alert(`🎉 Thank you, ${name}! Your request for "${service}" has been received. Our plant specialists will reach out to you at ${email} shortly.`);
+      document.getElementById("serviceBookingForm").reset();
+    }
+  </script>
+</body>
+
+</html>

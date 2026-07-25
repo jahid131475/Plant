@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us - Plant Matchmaker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+  <!-- Header/Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">🌱 Plant<span>Match</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="shop.html">Shop</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="service.html">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="contact.html">Contact</a>
+          </li>
+        </ul>
+        
+        <!-- Search, Wishlist, Cart, Profile Actions -->
+        <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+          <!-- Search Form -->
+          <div class="position-relative">
+            <input class="form-control rounded-pill ps-4 pe-5 border-secondary-subtle" type="search" id="navbarSearchInput" placeholder="Search plants..." style="font-size: 0.9rem; width: 200px; transition: all 0.3s;" onkeyup="filterProductsOnKeyUp(event)">
+            <button class="btn btn-link position-absolute end-0 top-50 translate-middle-y text-success p-0 pe-3" onclick="triggerSearch()">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+
+          <!-- Wishlist Badge Trigger -->
+          <button class="btn btn-action-icon position-relative" id="wishlistBtn" onclick="toggleWishlistModal()" title="View Wishlist" style="background: none; border: none;">
+            <i class="bi bi-heart text-dark" style="font-size: 1.2rem;"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="wishlistBadgeCount" style="display: none; font-size: 0.65rem; padding: 3px 6px;">0</span>
+          </button>
+
+          <!-- Cart Offcanvas Trigger -->
+          <button class="btn btn-action-icon position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas" title="View Cart" style="background: none; border: none;">
+            <i class="bi bi-cart3 text-dark" style="font-size: 1.2rem;"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success" id="cartBadgeCount" style="display: none; font-size: 0.65rem; padding: 3px 6px;">0</span>
+          </button>
+
+          <!-- Profile Dropdown -->
+          <div class="dropdown">
+            <button class="btn btn-action-icon dropdown-toggle no-caret" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="profileBtn" title="My Account" style="background: none; border: none;">
+              <i class="bi bi-person-circle text-dark" style="font-size: 1.2rem;"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end rounded-4 shadow-sm border-0 mt-2 text-start" id="profileDropdownMenu" style="width: 220px; font-size: 0.9rem;">
+              <!-- Handled Dynamically by JS -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="py-5 text-center bg-light border-bottom border-light">
+    <div class="container">
+      <span class="section-tagline">Get In Touch</span>
+      <h1 class="display-5 fw-bold font-serif mb-2 text-dark">Contact Our Plant Specialists</h1>
+      <p class="text-muted mx-auto" style="max-width: 600px;">
+        Have a question about matchmaking, delivery, or a yellowing leaf? Reach out and we'll reply within a day.
+      </p>
+    </div>
+  </header>
+
+  <!-- Contact Form & Info Section -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="row py-4">
+        <!-- Left Column: Contact details & Map -->
+        <div class="col-lg-5 text-start mb-5 mb-lg-0">
+          <h3 class="font-serif fw-bold text-dark mb-4" style="font-size: 1.75rem;">Contact Information</h3>
+          
+          <!-- Channels -->
+          <div class="d-flex align-items-start gap-3 mb-4">
+            <div class="d-flex align-items-center justify-content-center bg-success-subtle text-success rounded-3 p-2" style="width: 42px; height: 42px;">
+              <i class="bi bi-envelope-fill" style="font-size: 1.15rem;"></i>
+            </div>
+            <div>
+              <h6 class="fw-bold mb-0 text-dark">Email Support</h6>
+              <a href="mailto:support@plantmatch.com" class="text-success text-decoration-none" style="font-size: 0.9rem;">support@plantmatch.com</a>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-start gap-3 mb-4">
+            <div class="d-flex align-items-center justify-content-center bg-success-subtle text-success rounded-3 p-2" style="width: 42px; height: 42px;">
+              <i class="bi bi-telephone-fill" style="font-size: 1.15rem;"></i>
+            </div>
+            <div>
+              <h6 class="fw-bold mb-0 text-dark">Phone Helpline</h6>
+              <span class="text-muted" style="font-size: 0.9rem;">+1 (555) 343-4733 (GET-GREEN)</span>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-start gap-3 mb-4">
+            <div class="d-flex align-items-center justify-content-center bg-success-subtle text-success rounded-3 p-2" style="width: 42px; height: 42px;">
+              <i class="bi bi-geo-alt-fill" style="font-size: 1.15rem;"></i>
+            </div>
+            <div>
+              <h6 class="fw-bold mb-0 text-dark">Our Headquarters</h6>
+              <span class="text-muted" style="font-size: 0.9rem;">42 Greenhouse Way, Sector 12, Botanical District, NY</span>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-start gap-3 mb-4">
+            <div class="d-flex align-items-center justify-content-center bg-success-subtle text-success rounded-3 p-2" style="width: 42px; height: 42px;">
+              <i class="bi bi-clock-fill" style="font-size: 1.15rem;"></i>
+            </div>
+            <div>
+              <h6 class="fw-bold mb-0 text-dark">Business Hours</h6>
+              <span class="text-muted" style="font-size: 0.9rem;">Mon-Fri: 9am – 6pm | Sat: 10am – 4pm</span>
+            </div>
+          </div>
+
+          <!-- Stylized Map Placeholder -->
+          <div class="mt-5 rounded-4 overflow-hidden border shadow-sm" style="height: 200px; position: relative;">
+            <div style="width: 100%; height: 100%; background: radial-gradient(circle, #e3f2fd 10%, #f1f8e9 80%); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #558b2f;">
+              <i class="bi bi-map-fill display-6 mb-2"></i>
+              <span class="fw-bold" style="font-size: 0.9rem; font-family: 'Plus Jakarta Sans', sans-serif;">Greenhouse Way Nursery Map</span>
+              <span class="text-muted" style="font-size: 0.75rem;">Interactive Map (Simulated Sandbox)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Premium Contact Form -->
+        <div class="col-lg-7 text-start">
+          <div class="card border-0 rounded-4 shadow p-4 p-md-5 bg-white">
+            <h3 class="font-serif fw-bold text-dark mb-4" style="font-size: 1.75rem;">Send A Message</h3>
+            
+            <form id="contactRequestForm" onsubmit="handleContactSubmit(event)">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="contactName" class="form-label fw-semibold text-dark" style="font-size: 0.85rem;">Your Name</label>
+                  <input type="text" class="form-control rounded-3 border-light-subtle" id="contactName" required placeholder="Jahid Hasan" style="padding: 10px; font-size: 0.9rem;">
+                </div>
+                <div class="col-md-6">
+                  <label for="contactEmail" class="form-label fw-semibold text-dark" style="font-size: 0.85rem;">Email Address</label>
+                  <input type="email" class="form-control rounded-3 border-light-subtle" id="contactEmail" required placeholder="jahid@example.com" style="padding: 10px; font-size: 0.9rem;">
+                </div>
+                <div class="col-12">
+                  <label for="contactSubject" class="form-label fw-semibold text-dark" style="font-size: 0.85rem;">Subject / Department</label>
+                  <select class="form-select rounded-3 border-light-subtle" id="contactSubject" required style="padding: 10px; font-size: 0.9rem;">
+                    <option value="" disabled selected>Select an option</option>
+                    <option value="Sourcing / Sourced partners">Greenhouse Sourcing & Partners</option>
+                    <option value="Diagnostics / Leaf diagnostics">Plant Diagnostic Advice</option>
+                    <option value="Orders / Shipping">Orders & Hand-Delivery Tracking</option>
+                    <option value="Feedback / Business">Business Sourcing Proposal</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label for="contactMessage" class="form-label fw-semibold text-dark" style="font-size: 0.85rem;">Your Message</label>
+                  <textarea class="form-control rounded-3 border-light-subtle" id="contactMessage" rows="5" required placeholder="Write your message here..." style="padding: 10px; font-size: 0.9rem;"></textarea>
+                </div>
+                <div class="col-12 mt-4">
+                  <button type="submit" class="btn btn-premium-primary w-100 py-3 rounded-3 font-weight-bold">
+                    Submit Message <i class="bi bi-send-fill ms-2"></i>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offcanvas Drawers & Modals -->
+  <!-- Cart Offcanvas Drawer -->
+  <div class="offcanvas offcanvas-end rounded-start-4" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel" style="width: 400px; border-left: none;">
+    <div class="offcanvas-header border-bottom border-light px-4 py-3">
+      <h5 class="offcanvas-title fw-bold text-dark font-serif" id="cartOffcanvasLabel" style="font-size: 1.25rem;">🌱 Your Shopping Cart</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column px-4 py-3">
+      <div id="cartItemsList" class="flex-grow-1 overflow-y-auto mb-3">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="border-top border-light pt-3" id="cartFooterSection" style="display: none;">
+        <div class="d-flex justify-content-between mb-3">
+          <span class="fw-semibold text-muted">Subtotal:</span>
+          <span class="fw-bold text-dark" id="cartSubtotal">$0.00</span>
+        </div>
+        <button class="btn btn-premium-primary w-100 mb-2 py-3" onclick="triggerCartCheckout()">
+          Proceed to Checkout <i class="bi bi-arrow-right ms-1"></i>
+        </button>
+        <button class="btn btn-link text-success w-100 text-decoration-none font-weight-bold" data-bs-dismiss="offcanvas">
+          Continue Matchmaking
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div class="modal fade" id="wishlistModal" tabindex="-1" aria-labelledby="wishlistModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0">
+        <div class="modal-header border-bottom border-light px-4 py-3">
+          <h5 class="modal-title fw-bold text-dark font-serif" id="wishlistModalLabel">💖 My Wishlist</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body px-4 py-3">
+          <div id="wishlistItemsList" class="overflow-y-auto" style="max-height: 350px;">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer text-center py-5 bg-dark text-white">
+    <div class="container">
+      <p class="mb-1">🌱 PlantMatch - Nursery Quality Indoor Houseplants.</p>
+      <p class="text-muted" style="font-size: 0.85rem;">Copyright &copy; 2024. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+
+  <script>
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById("contactName").value.trim();
+      const subject = document.getElementById("contactSubject").value;
+
+      alert(`🎉 Thank you, ${name}! Your message regarding "${subject}" has been successfully sent. A botanical advisor will respond shortly.`);
+      document.getElementById("contactRequestForm").reset();
+    }
+  </script>
+</body>
+
+</html>
